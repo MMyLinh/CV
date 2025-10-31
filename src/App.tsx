@@ -1,15 +1,15 @@
 
 import './App.css'
-import '../pages/home.tsx'
-import Home from '../pages/home.tsx'
 import "./index.css";
+import TC from '../pages/tc.tsx';
+
 
 function App() {
 
 
   return (
     <>
-      <Home></Home>
+      <TC></TC>
     </>
   )
 }
