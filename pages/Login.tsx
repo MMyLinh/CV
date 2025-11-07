@@ -1,6 +1,35 @@
-import "../src/index.css"
+import React, { useState } from "react";
+import "../src/index.css";
+import { useNavigate } from "react-router-dom";
+interface FormData {
+    email: string;
+    password: string;
+};
+const LoginForm: React.FC = () => {
+    const [formData, setFormData] = useState<FormData>({
+        email: "",
+        password: "",
+    });
+    const [error, setError] = useState<String>("");
+    const navigate = useNavigate();
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        setFormData({ ...formData, [e.target.name]: e.target.value });
+    }
+    const handleSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
 
-export default function Login() {
+        if (!formData.password || !formData.email) {
+            setError("Vui lòng điền đầy đủ thông tin");
+            return;
+            if (formData.email === "" && formData.password === "") {
+                setError("");
+                alert("Đăng nhập thành công");
+                navigate("");
+            } else {
+                setError("Đăng nhập không thành công")
+            }
+        }
+    }
     return (
         <>
             <body className="bg-(--background-color)">
@@ -47,3 +76,4 @@ export default function Login() {
         </>
     )
 }
+export default LoginForm
